@@ -44,15 +44,19 @@ social: true
   {% endif %}
 </div>
 
-<!-- Photo mosaic: 5 random photos from _data/gallery.yml (picked on each page load by scripts/home-gallery.js) -->
-{% if site.data.gallery and site.data.gallery.size > 0 %}
+<!-- Photo mosaic: 5 random photos from the Gallery albums (_data/gallery_albums.yml),
+     picked on each page load by scripts/home-gallery.js -->
+{% if site.data.gallery_albums.albums and site.data.gallery_albums.albums.size > 0 %}
 <section class="home-mosaic-section" aria-label="Photos from the lab">
   <div class="home-mosaic" id="home-mosaic">
-    {% for photo in site.data.gallery %}
-    <a class="home-mosaic-item" href="{{ photo.url | default: '/gallery/' }}"{% if photo.url %} target="_blank" rel="noopener"{% endif %}>
-      <img src="{{ '/assets/img/gallery/' | append: photo.image | relative_url }}" alt="{{ photo.title }}" loading="lazy">
-      <span class="home-mosaic-caption">{{ photo.title }}</span>
+    {% for album in site.data.gallery_albums.albums %}
+    {% assign album_url = '/gallery/album/' | append: album.slug | append: '/' | relative_url %}
+    {% for photo in album.photos %}
+    <a class="home-mosaic-item" href="{{ album_url }}">
+      <img src="{{ '/assets/img/gallery/' | append: photo.image | relative_url }}" alt="{{ photo.title | default: album.title }}" loading="lazy">
+      <span class="home-mosaic-caption">{{ album.title }}</span>
     </a>
+    {% endfor %}
     {% endfor %}
   </div>
   <div class="home-mosaic-more"><a href="{{ '/gallery/' | relative_url }}" class="home-more">View gallery →</a></div>

@@ -293,15 +293,9 @@ Extract ID: `WQd9LeIdLSk`
 The home page (`_pages/about.md`) is built automatically from the data files; you normally don't need to edit it.
 
 - **Latest News** (right of the intro text): the 4 most recent entries of `_data/media.yml`, sorted by `date`. Add a news item to `media.yml` (with an `image` URL) and it appears here and on the News page.
-- **Photo mosaic**: 5 photos picked at random from `_data/gallery.yml` every time the page is opened (one large, four small). Each entry needs `title` (shown as caption on hover) and `image` (a file in `assets/img/gallery/`); `url` is optional and makes the photo link there instead of to the Gallery page.
+- **Photo mosaic**: 5 photos picked at random from all the Gallery albums in `_data/gallery_albums.yml` every time the page is opened (one large, four small). The caption is the album title and clicking a photo opens its album. Any photo you add to an album joins the random pool automatically.
 - **Recent Publications**: the first 5 entries of `all` in `_data/publications.yml`. Long author lists are cut to two lines.
 
-```yaml
-# _data/gallery.yml
-- title: "Caption shown on hover"
-  image: "your-image.jpg"
-  url: "https://optional-link"   # optional
-```
 
 Styles live in `_sass/pages/_about.scss`; the random photo picking is in `scripts/home-gallery.js`.
 
