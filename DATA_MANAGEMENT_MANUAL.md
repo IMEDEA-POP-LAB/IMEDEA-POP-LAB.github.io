@@ -293,17 +293,17 @@ Extract ID: `WQd9LeIdLSk`
 The home page (`_pages/about.md`) is built automatically from the data files; you normally don't need to edit it.
 
 - **Latest News** (right of the intro text): the 4 most recent entries of `_data/media.yml`, sorted by `date`. Add a news item to `media.yml` (with an `image` URL) and it appears here and on the News page.
-- **Lab Life** (photo strip): every entry of `_data/gallery.yml`, in file order. Put new photos at the top of the file. Each entry needs `title` and `image` (a file in `assets/img/gallery/`); `url` is optional and makes the photo a link.
+- **Photo mosaic**: 5 photos picked at random from `_data/gallery.yml` every time the page is opened (one large, four small). Each entry needs `title` (shown as caption on hover) and `image` (a file in `assets/img/gallery/`); `url` is optional and makes the photo link there instead of to the Gallery page.
 - **Recent Publications**: the first 5 entries of `all` in `_data/publications.yml`. Long author lists are cut to two lines.
 
 ```yaml
 # _data/gallery.yml
-- title: "Caption shown under the photo"
+- title: "Caption shown on hover"
   image: "your-image.jpg"
   url: "https://optional-link"   # optional
 ```
 
-Styles live in `_sass/pages/_about.scss`; the photo strip buttons use `scripts/home-gallery.js`.
+Styles live in `_sass/pages/_about.scss`; the random photo picking is in `scripts/home-gallery.js`.
 
 ---
 

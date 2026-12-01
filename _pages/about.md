@@ -44,27 +44,18 @@ social: true
   {% endif %}
 </div>
 
-<!-- Lab life: horizontal photo strip driven by _data/gallery.yml -->
+<!-- Photo mosaic: 5 random photos from _data/gallery.yml (picked on each page load by scripts/home-gallery.js) -->
 {% if site.data.gallery and site.data.gallery.size > 0 %}
-<section class="home-gallery" aria-labelledby="home-gallery-title">
-  <div class="home-section-head">
-    <h2 id="home-gallery-title" class="home-section-title">Lab Life</h2>
-    <div class="home-gallery-actions">
-      <button type="button" class="home-gallery-btn" data-dir="-1" aria-label="Scroll photos left">‹</button>
-      <button type="button" class="home-gallery-btn" data-dir="1" aria-label="Scroll photos right">›</button>
-      <a href="{{ '/gallery/' | relative_url }}" class="home-more">Full gallery →</a>
-    </div>
-  </div>
-  <div class="home-gallery-track" id="home-gallery-track" tabindex="0" aria-label="Lab photos">
+<section class="home-mosaic-section" aria-label="Photos from the lab">
+  <div class="home-mosaic" id="home-mosaic">
     {% for photo in site.data.gallery %}
-    <figure class="home-gallery-item">
-      {% if photo.url %}<a href="{{ photo.url }}" target="_blank" rel="noopener">{% endif %}
+    <a class="home-mosaic-item" href="{{ photo.url | default: '/gallery/' }}"{% if photo.url %} target="_blank" rel="noopener"{% endif %}>
       <img src="{{ '/assets/img/gallery/' | append: photo.image | relative_url }}" alt="{{ photo.title }}" loading="lazy">
-      {% if photo.url %}</a>{% endif %}
-      <figcaption>{{ photo.title }}</figcaption>
-    </figure>
+      <span class="home-mosaic-caption">{{ photo.title }}</span>
+    </a>
     {% endfor %}
   </div>
+  <div class="home-mosaic-more"><a href="{{ '/gallery/' | relative_url }}" class="home-more">View gallery →</a></div>
 </section>
 {% endif %}
 

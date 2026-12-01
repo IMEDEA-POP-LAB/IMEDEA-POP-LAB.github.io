@@ -1,27 +1,23 @@
-// Home page "Lab Life" photo strip: prev/next buttons scroll the strip by one
-// page of photos. Swiping, trackpad and keyboard scrolling work natively.
+// Home page photo mosaic: show 5 random photos from the gallery on each visit.
+// All photos are in the page; this script picks which 5 are visible and which
+// one is shown large. Without JavaScript the first 5 photos are shown.
 document.addEventListener('DOMContentLoaded', function () {
-  var track = document.getElementById('home-gallery-track');
-  if (!track) return;
+  var mosaic = document.getElementById('home-mosaic');
+  if (!mosaic) return;
 
-  var buttons = document.querySelectorAll('.home-gallery-btn');
+  var items = Array.prototype.slice.call(mosaic.querySelectorAll('.home-mosaic-item'));
 
-  function update() {
-    var max = track.scrollWidth - track.clientWidth - 1;
-    buttons.forEach(function (btn) {
-      var dir = Number(btn.getAttribute('data-dir'));
-      btn.disabled = dir < 0 ? track.scrollLeft <= 0 : track.scrollLeft >= max;
-    });
+  // Fisher-Yates shuffle
+  for (var i = items.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var dir = Number(btn.getAttribute('data-dir'));
-      track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
-    });
+  items.slice(0, 5).forEach(function (item, index) {
+    item.classList.add('is-shown');
+    if (index === 0) item.classList.add('is-large');
+    mosaic.insertBefore(item, mosaic.children[index]); // keep the large photo first
   });
 
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  mosaic.classList.add('is-ready');
 });

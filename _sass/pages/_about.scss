@@ -84,7 +84,7 @@
    ----------------------------------------------------------------------------- */
 
 .home-top,
-.home-gallery,
+.home-mosaic-section,
 .home-pubs {
   max-width: 1200px;
   margin-left: auto;
@@ -185,72 +185,81 @@
   color: var(--color-primary);
 }
 
-/* Lab life: horizontal, swipeable photo strip */
-.home-gallery {
-  margin-bottom: var(--space-16);
+/* Photo mosaic: one large photo + four small ones */
+.home-mosaic-section {
+  max-width: 1200px;
+  margin: 0 auto var(--space-16) auto;
 }
 
-.home-gallery-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.home-gallery-btn {
-  width: 32px;
-  height: 32px;
-  display: inline-grid;
-  place-items: center;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
-  background: white;
-  color: var(--color-primary);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.home-gallery-btn:hover {
-  background: var(--gray-100);
-}
-
-.home-gallery-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.home-gallery-track {
+.home-mosaic {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 3 * var(--space-4)) / 4);
-  gap: var(--space-4);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding-bottom: var(--space-2);
-  scrollbar-width: thin;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, clamp(140px, 16vw, 210px));
+  gap: var(--space-3);
 }
 
-.home-gallery-item {
-  margin: 0;
-  scroll-snap-align: start;
-}
-
-.home-gallery-item img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+/* Only 5 photos are visible: the 5 picked by the script, or the first 5 without JS */
+.home-mosaic-item {
+  display: none;
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--gray-100);
 }
 
-.home-gallery-item figcaption {
-  margin-top: var(--space-2);
+.home-mosaic:not(.is-ready) .home-mosaic-item:nth-child(-n+5),
+.home-mosaic.is-ready .home-mosaic-item.is-shown {
+  display: block;
+}
+
+.home-mosaic:not(.is-ready) .home-mosaic-item:first-child,
+.home-mosaic.is-ready .home-mosaic-item.is-large {
+  grid-row: span 2;
+}
+
+.home-mosaic-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.home-mosaic-item:hover img,
+.home-mosaic-item:focus-visible img {
+  transform: scale(1.04);
+}
+
+.home-mosaic-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-6) var(--space-3) var(--space-2);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
   font-size: var(--text-sm);
-  line-height: 1.35;
-  color: var(--color-text-light);
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.home-mosaic-item:hover .home-mosaic-caption,
+.home-mosaic-item:focus-visible .home-mosaic-caption {
+  opacity: 1;
+}
+
+/* Touch screens have no hover: always show captions */
+@media (hover: none) {
+  .home-mosaic-caption {
+    opacity: 1;
+  }
+}
+
+.home-mosaic-more {
+  text-align: right;
+  margin-top: var(--space-2);
 }
 
 /* Recent publications: compact list */
@@ -334,9 +343,6 @@
     gap: var(--space-10);
   }
 
-  .home-gallery-track {
-    grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3);
-  }
 }
 
 @media (max-width: 768px) {
@@ -350,12 +356,20 @@
   }
 
   .home-top,
-  .home-gallery {
+  .home-mosaic-section {
     margin-bottom: var(--space-10);
   }
 
-  .home-gallery-track {
-    grid-auto-columns: 70%;
+  /* Phones: large photo on top, four small ones in a 2x2 grid below */
+  .home-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 120px 120px;
+  }
+
+  .home-mosaic:not(.is-ready) .home-mosaic-item:first-child,
+  .home-mosaic.is-ready .home-mosaic-item.is-large {
+    grid-row: auto;
+    grid-column: span 2;
   }
 
   .home-pub-thumb {
