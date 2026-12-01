@@ -1,90 +1,117 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
+title: Publications
 nav: true
 nav_order: 1
 ---
 
-<div class="publications-page-modern">
+{% assign pubs = site.data.publications.all %}
+{% if pubs %}
+{% assign years = pubs | group_by: "year" | sort: "name" | reverse %}
+{% assign oldest = years | last %}
 
-<!-- Single publications list (all items from `_data/publications.yml`) -->
-<!-- All Publications Section -->
-{% if site.data.publications.all %}
-<div class="publications-section" id="all-section">
-  <div class="section-container">
-    
-    <!-- Simple Filter -->
-    <div class="publication-filter-simple">
-      <input type="search" id="search-publications" class="simple-search" placeholder="🔍 Search publications by title or author...">
-    </div>
+<div class="pubs-page">
 
-    <!-- Publications List -->
-    <div class="publications-list">
-  {% assign sorted_pubs = site.data.publications.all %}
+  <header class="pubs-header">
+    <h1 class="pubs-heading">Publications</h1>
+    <p class="pubs-intro">{{ pubs.size }} peer-reviewed publications from the lab, {{ oldest.name }}–{{ years.first.name }}.</p>
+  </header>
 
-    {% for pub in sorted_pubs %}
-      <div class="publication-item" data-year="{{ pub.year }}">
-        <div class="item-content">
-          {% if pub.image %}
-          <div class="item-image">
-            <img src="{{ pub.image }}" alt="{{ pub.title }}" loading="lazy">
-          </div>
-          {% endif %}
-          
-          <div class="item-text">
-            <div class="item-header">
-              <h3 class="item-title">{{ pub.title }}</h3>
-              <div class="item-meta">
-                <span class="journal-name">{{ pub.journal }}</span>
-                <span class="item-year">{{ pub.year }}</span>
-              </div>
-            </div>
-            
-            <div class="item-authors">{{ pub.authors }}</div>
-            
-            {% if pub.volume or pub.pages %}
-            <div class="item-details">
-              {% if pub.volume %}Vol. {{ pub.volume }}{% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %}
-            </div>
-            {% endif %}
-            
-            {% if pub.doi or pub.url %}
-            <div class="item-actions">
-              {% if pub.doi %}
-              <a href="{{ pub.doi }}" target="_blank" class="item-link">
-                <span class="link-icon">🔗</span>
-                DOI
-              </a>
-              {% endif %}
-            </div>
-            {% endif %}
+  <div class="pubs-toolbar" role="search">
+    <input type="search" id="pubs-search" class="pubs-search" placeholder="Search by title, author or journal…" aria-label="Search publications">
+    <select id="pubs-year" class="pubs-year-select" aria-label="Filter by year">
+      <option value="">All years</option>
+      {% for y in years %}<option value="{{ y.name }}">{{ y.name }} ({{ y.size }})</option>{% endfor %}
+    </select>
+    <span class="pubs-count" id="pubs-count" aria-live="polite">{{ pubs.size }} publications</span>
+  </div>
+
+  <nav class="pubs-years-nav" aria-label="Jump to year">
+    {% for y in years %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
+  </nav>
+
+  {% for y in years %}
+  <section class="pubs-year" id="y{{ y.name }}" data-year="{{ y.name }}">
+    <h2 class="pubs-year-title">{{ y.name }} <span class="pubs-year-count">{{ y.size }}</span></h2>
+    <ol class="pubs-list">
+      {% for pub in y.items %}
+      <li class="pubs-item">
+        <div class="pubs-text">
+          <h3 class="pubs-title">
+            {% if pub.doi or pub.url %}<a href="{{ pub.doi | default: pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+          </h3>
+          <div class="pubs-authors">{{ pub.authors | strip }}</div>
+          <div class="pubs-source">
+            <span class="pubs-journal">{{ pub.journal }}</span>{% if pub.volume %}, {{ pub.volume }}{% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %} · {{ pub.year }}
+            {% if pub.doi %}<a class="pubs-doi" href="{{ pub.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
           </div>
         </div>
-      </div>
+        {% if pub.image %}
+        <a class="pubs-thumb" href="{{ pub.doi | default: pub.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="{{ pub.image }}" alt="" loading="lazy" onerror="this.parentElement.remove()">
+        </a>
+        {% endif %}
+      </li>
       {% endfor %}
-    </div>
-  </div>
+    </ol>
+  </section>
+  {% endfor %}
+
+  <p class="pubs-empty" id="pubs-empty" hidden>No publications match your search.</p>
 </div>
-{% endif %}
 
-
-
-<!-- Simple search script (filters the visible publication items) -->
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const searchInput = document.getElementById('search-publications');
-  const publicationItems = Array.from(document.querySelectorAll('.publication-item'));
+document.addEventListener('DOMContentLoaded', function () {
+  var search = document.getElementById('pubs-search');
+  var yearSelect = document.getElementById('pubs-year');
+  var count = document.getElementById('pubs-count');
+  var empty = document.getElementById('pubs-empty');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.pubs-year'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pubs-item'));
+  var total = items.length;
 
-  searchInput?.addEventListener('input', function() {
-    const searchTerm = this.value.toLowerCase();
-    publicationItems.forEach(item => {
-      const title = item.querySelector('.item-title')?.textContent.toLowerCase() || '';
-      const authors = item.querySelector('.item-authors')?.textContent.toLowerCase() || '';
-      item.style.display = (title.includes(searchTerm) || authors.includes(searchTerm)) ? 'block' : 'none';
+  // Ignore accents and case: "barcelo" finds "Barceló"
+  function norm(s) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  }
+  items.forEach(function (item) { item._text = norm(item.querySelector('.pubs-text').textContent); });
+
+  function apply() {
+    var terms = norm(search.value.trim()).split(/\s+/).filter(Boolean);
+    var year = yearSelect.value;
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var yearOk = !year || sec.getAttribute('data-year') === year;
+      var visibleInSection = 0;
+      sec.querySelectorAll('.pubs-item').forEach(function (item) {
+        var ok = yearOk && terms.every(function (t) { return item._text.indexOf(t) !== -1; });
+        item.hidden = !ok;
+        if (ok) visibleInSection++;
+      });
+      sec.hidden = visibleInSection === 0;
+      shown += visibleInSection;
     });
+    count.textContent = shown === total ? total + ' publications' : shown + ' of ' + total + ' publications';
+    empty.hidden = shown !== 0;
+  }
+
+  search.addEventListener('input', apply);
+  yearSelect.addEventListener('change', apply);
+
+  // Long author lists: clamp to two lines with a "show all" toggle
+  document.querySelectorAll('.pubs-authors').forEach(function (el) {
+    if (el.scrollHeight <= el.clientHeight + 2) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pubs-authors-toggle';
+    btn.textContent = 'Show all authors';
+    btn.addEventListener('click', function () {
+      var open = el.classList.toggle('is-open');
+      btn.textContent = open ? 'Show fewer' : 'Show all authors';
+    });
+    el.insertAdjacentElement('afterend', btn);
   });
 });
 </script>
-
-</div>
+{% endif %}
