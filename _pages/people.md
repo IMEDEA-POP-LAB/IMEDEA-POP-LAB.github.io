@@ -1,13 +1,13 @@
 ---
 layout: page
 permalink: /people/
+description: "Meet our research team and former members of the lab"
 title: People
-description: Meet our research team, past members, collaborators and visitors
 nav: true
 nav_order: 2
 ---
 
-## Research team
+<h2 class="people-section-title">Research team</h2>
 
 <div class="people row">
 
@@ -303,23 +303,22 @@ nav_order: 2
 </div>
 
 <!-- Alumni -->
-<div class="visitors-alumni-container">
-  <div class="alumni-column">
-    {% if site.data.people.alumni %}
-    <h2>Alumni</h2>
-    <div class="alumni-section">
-      {% for person in site.data.people.alumni %}
-        <div class="alumni-item">
-          <strong>{{ person.name }}</strong> - {{ person.title }} ({{ person.period }})
-          {% if person.current_position %}
-            <br><em>Now:</em> {{ person.current_position }}
-          {% endif %}
-          {% if person.email and person.email != "" %}
-            <br><em>Contact:</em> <a href="mailto:{{ person.email }}">{{ person.email }}</a>
-          {% endif %}
-        </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
-</div>
+{% if site.data.people.alumni and site.data.people.alumni.size > 0 %}
+<section class="alumni" aria-labelledby="alumni-title">
+  <h2 class="people-section-title" id="alumni-title">Alumni <span class="people-section-count">{{ site.data.people.alumni.size }}</span></h2>
+  <ul class="alumni-list">
+    {% for person in site.data.people.alumni %}
+    <li class="alumni-card">
+      <div class="alumni-name">{{ person.name }}</div>
+      <div class="alumni-role">{{ person.title }}{% if person.period %} <span class="alumni-years">{{ person.period | replace: " - ", "–" }}</span>{% endif %}</div>
+      {% if person.current_position and person.current_position != "" %}
+      <div class="alumni-now">Now: {{ person.current_position }}</div>
+      {% endif %}
+      {% if person.email and person.email != "" %}
+      <a class="alumni-contact" href="mailto:{{ person.email }}">{{ person.email }}</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

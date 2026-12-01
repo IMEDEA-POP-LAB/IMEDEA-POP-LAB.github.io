@@ -56,15 +56,6 @@ postdocs:
     #imedea: "https://imedea.uib-csic.es/el-instituto/personal/?staff_id=3009"
     #bio: "Diego Cortés Morales is a Postdoc at IMEDEA (CSIC-UIB), working with Ismael Hernández Carrasco and Ananda Pascual within the ESA 4DMEDSEA project. He earned his PhD in Climate, Atmospheric, Ocean, Terrestrial and Planetary Sciences from Sorbonne Université at LOCEAN in Paris, France, where he gained experience in large-scale ocean circulation, assessing oceanic vertical dynamics and reconstructing them using observation-based products. His current research focuses on applying Lagrangian methodologies to altimetry-based velocities to track fronts and coherent eddies in the Mediterranean Sea."
   
-  - name: "Dr. Jen-Ping Peng"
-    title: "Postdoctoral Researcher"
-    period: "2025 - present"
-    image: "PengJenPing.jpg"
-    email: "jpeng@imedea.uib-csic.es"
-    orcid: "https://orcid.org/0000-0003-1575-0165"
-    imedea: "https://imedea.uib-csic.es/el-instituto/personal/?staff_id=3159"
-    bio: "Jen-Ping Peng is a Senior Postdoc at IMEDEA (CSIC-UIB), working with Baptiste Mourre in the SWINT project. He earned his PhD in Physical Oceanography from the University of Rostock and the Leibniz Institute for Baltic Sea Research (IOW) On November 2020 in Germany and was a Research Associate at the University of Western Australia (2022–2025). His research focuses on finescale ocean dynamics and turbulence, including surface-layer fronts, diurnal warm layers, internal waves, and eddy variability. He performs his research using fast-sampling in-situ observations and turbulence-closure modelling for small-scale turbulence, and SWOT satellite altimetry, multiplatform observations, and high-resolution regional ocean models for submesoscale dynamics."
-
   - name: "Dr. Marta Veny López"
     title: "Postdoctoral Researcher"
     period: "2025 - present"
@@ -144,14 +135,6 @@ phd_students:
     linkedin: "https://www.linkedin.com/in/cristina-marti-solana/"
     bio: "Cristina Martí-Solana is a Ph.D. student at IMEDEA (CSIC-UIB) specializing in submesoscale ocean dynamics. She holds a Bachelor's Degree in Physics and a Master’s Degree in Advanced Physics and Applied Mathematics from the Universitat de les Illes Balears (UIB). She was involved in the CALYPSO project, combining in-situ observations and spectral methods to study ocean fronts and fine-scale variability in the Mediterranean Sea. Now her research focuses on the submesoscale variability on the Antarctic region."
 
-  - name: "Joan Armajach-Riera"
-    title: "Research Support Staff"
-    period: "2025 - present"
-    image: "ArmajachJoan.jpg"
-    email: "joanarmajach@imedea.uib-csic.es"
-    imedea: "https://imedea.uib-csic.es/el-instituto/personal/?staff_id=3167"
-    bio: "Joan Armajach-Riera is a technician at IMEDEA (CSIC-UIB) in Mallorca, Spain. He holds a Bachelor’s degree in Marine Sciences and Technologies from the Universitat Politècnica de Catalunya (UPC) and a Master’s degree in Oceanography from the University of Las Palmas de Gran Canaria (ULPGC). He earned a CSIC JAE Intro scholarship at the Institut de Ciències del Mar (ICM), where he focused on detecting and tracking autonomous drifting buoys. He is currently working on the Framework Agreement C3S2_520_CNR (ECMWF/Copernicus) project, analysing the quality of products available in the Climate Data Store database."
-
 master_students: []
 # Add master's students here
 # Template same as above but with title: "Master's Student"
@@ -161,6 +144,14 @@ collaborating_researchers: []
 visiting_researchers: []
 
 alumni: 
+  - name: "Dr. Jen-Ping Peng"
+    title: "Postdoctoral Researcher"
+    period: "2025 - 2026"
+
+  - name: "Joan Armajach-Riera"
+    title: "Research Support Staff"
+    period: "2025 - 2026"
+
   - name: "Dr. Diego Cortés Morales"
     title: "Postdoctoral Researcher"
     period: "2024 - 2026"

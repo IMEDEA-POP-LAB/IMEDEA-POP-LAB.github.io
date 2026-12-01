@@ -288,34 +288,39 @@ Extract ID: `WQd9LeIdLSk`
 
 ---
 
-## Research Gallery (About page)
+## Page headers
 
-The About page includes a small research gallery implemented as a vertical carousel. This gallery is not data-driven through `_data/` but constructed directly in the page markup.
+Every page gets the same header (large title + one-line subtitle), built by `_layouts/page.html` from the page's front matter:
 
-Where to edit
-- Images: add new images to `assets/img/gallery/`.
-- Markup: edit the gallery tiles in `_pages/about.md`. Each tile follows this structure:
-
-```html
-<div class="gallery-item" tabindex="0">
-  <img src="/assets/img/gallery/your-image.jpg" alt="Descriptive alt text">
-  <div class="gallery-caption">Short caption shown on hover/focus</div>
-</div>
+```yaml
+---
+layout: page
+title: People                     # the big title (also the browser tab title)
+description: "Meet our research team and former members of the lab"   # the subtitle
+---
 ```
 
-Behavior and styling
-- JavaScript: `scripts/research-carousel.js` controls sizing, slide animations, and keyboard support.
-- Styles: `_sass/components/_carousel.scss` contains variables to tweak visible item count, gaps and overlay captions.
-- Accessibility: captions are revealed on mouse hover and keyboard focus; items are made focusable with `tabindex="0"`.
+Optional: `description_url` turns the subtitle into a link, and `hide_header: true` removes the header from that page. Styles are in `_sass/layout/_layout.scss` (`.page-head`).
 
-If you prefer to drive gallery tiles from `_data/` instead of inline markup, I can convert the About page to render items from a new `_data/gallery.yml`.
+---
+
+## Home page (About)
+
+The home page (`_pages/about.md`) is built automatically from the data files; you normally don't need to edit it.
+
+- **Latest News** (right of the intro text): the 4 most recent entries of `_data/media.yml`, sorted by `date`. Add a news item to `media.yml` (with an `image` URL) and it appears here and on the News page.
+- **Photo mosaic**: 5 photos picked at random from all the Gallery albums in `_data/gallery_albums.yml` every time the page is opened (one large, four small). The caption is the album title and clicking a photo opens its album. Any photo you add to an album joins the random pool automatically.
+- **Recent Publications**: the first 5 entries of `all` in `_data/publications.yml`. Long author lists are cut to two lines.
+
+
+Styles live in `_sass/pages/_about.scss`; the random photo picking is in `scripts/home-gallery.js`.
 
 ---
 
 ## Styling and small UI notes
 
 - The "View All Publications" CTA has condensed/minimal styles in `_sass/pages/_publications.scss` and may be overridden by `_sass/utilities/_overrides.scss` (final overrides). If you want a different visual for that CTA, edit either file (overrides last).
-- Carousel and outreach title sizing live in component/page SCSS files — prefer editing the page-level SCSS (`_sass/pages/_outreach.scss`) for outreach-specific tweaks to ensure consistency.
+- Outreach title sizing lives in page SCSS files — prefer editing the page-level SCSS (`_sass/pages/_outreach.scss`) for outreach-specific tweaks to ensure consistency.
 
 ---
 

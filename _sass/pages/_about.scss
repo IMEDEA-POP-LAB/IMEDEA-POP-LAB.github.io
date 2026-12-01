@@ -74,149 +74,310 @@
   font-weight: 600;
 }
 
-/* Two-column layout for about page: main content + right-side gallery */
-.about-grid {
+
+.lab-overview p {
+  margin: 0 0 var(--space-4) 0;
+}
+
+/* -----------------------------------------------------------------------------
+   Home page sections (overview + latest news, lab life strip, publications)
+   ----------------------------------------------------------------------------- */
+
+.home-top,
+.home-mosaic-section,
+.home-pubs {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Overview text on the left, latest news on the right */
+.home-top {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: var(--space-8);
-  /* Stretch columns so the sidebar can match main column height */
-  align-items: stretch;
-  max-width: 1200px;
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--space-12);
+  align-items: start;
+  margin-bottom: var(--space-16);
 }
 
-.about-main {
-  min-width: 0;
-}
-
-.about-side {
-  position: relative;
-  /* ensure the side column stretches to the grid row height */
-  align-self: stretch;
-}
-
-
-/* Photo Gallery */
-.photo-gallery {
+.home-top .lab-overview {
   margin: 0;
+  font-size: 1.0625rem;
 }
 
-.gallery-grid {
+/* Section headings: title on the left, "see all" link on the right */
+.home-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.page-content h2.home-section-title {
+  font-size: var(--text-2xl) !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  letter-spacing: -0.01em !important;
+  text-align: left !important;
+}
+
+.home-more {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-more:hover {
+  text-decoration: underline;
+}
+
+/* Latest news */
+.home-news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-news-item + .home-news-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.home-news-link {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  color: inherit;
+  text-decoration: none;
 }
 
-.gallery-item {
-  position: relative;
-  border-radius: var(--radius-lg);
+.home-news-thumb {
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+}
+
+.home-news-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+.home-news-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
-  background: var(--color-bg-secondary);
-  cursor: pointer;
 }
 
-.gallery-item::before {
-  /* remove heavy overlay — keep captions minimalist */
-  content: none;
+.home-news-link:hover .home-news-title {
+  color: var(--color-primary);
 }
 
-.gallery-item:hover::before {
-  /* no overlay on hover */
-  opacity: 0;
+/* Photo mosaic: one large photo + four small ones */
+.home-mosaic-section {
+  max-width: none;
+  margin: 0 auto var(--space-16) auto;
 }
 
-.gallery-item:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: var(--shadow-lg);
+.home-mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, clamp(140px, 16vw, 210px));
+  gap: var(--space-3);
 }
 
-.gallery-item img {
+/* Only 5 photos are visible: the 5 picked by the script, or the first 5 without JS */
+.home-mosaic-item {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--gray-100);
+}
+
+.home-mosaic:not(.is-ready) .home-mosaic-item:nth-child(-n+5),
+.home-mosaic.is-ready .home-mosaic-item.is-shown {
+  display: block;
+}
+
+.home-mosaic:not(.is-ready) .home-mosaic-item:first-child,
+.home-mosaic.is-ready .home-mosaic-item.is-large {
+  grid-row: span 2;
+}
+
+.home-mosaic-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-.gallery-item:hover img {
-  transform: scale(1.05);
+.home-mosaic-item:hover img,
+.home-mosaic-item:focus-visible img {
+  transform: scale(1.04);
 }
 
-.gallery-caption {
-  position: static;
-  bottom: auto;
-  left: auto;
-  right: auto;
-  background: transparent;
-  color: var(--color-text-muted);
-  padding: 0.5rem 0;
+.home-mosaic-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-6) var(--space-3) var(--space-2);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
   font-size: var(--text-sm);
   font-weight: 500;
-  text-shadow: none;
-  transform: none;
-  transition: none;
-  z-index: 1;
-  text-align: center;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-/* Responsive Design */
+.home-mosaic-item:hover .home-mosaic-caption,
+.home-mosaic-item:focus-visible .home-mosaic-caption {
+  opacity: 1;
+}
+
+/* Touch screens have no hover: always show captions */
+@media (hover: none) {
+  .home-mosaic-caption {
+    opacity: 1;
+  }
+}
+
+.home-mosaic-more {
+  text-align: right;
+  margin-top: var(--space-2);
+}
+
+/* Recent publications: compact list */
+.home-pubs {
+  margin-bottom: var(--space-12);
+}
+
+.home-pubs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-pub {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+}
+
+.home-pub + .home-pub {
+  border-top: 1px solid var(--color-border);
+}
+
+.home-pub-thumb {
+  flex: 0 0 120px;
+}
+
+.home-pub-thumb img {
+  display: block;
+  width: 120px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--gray-100);
+}
+
+.home-pub-body {
+  min-width: 0;
+}
+
+.page-content h3.home-pub-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 var(--space-1) 0 !important;
+}
+
+.home-pub-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.home-pub-title a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Long author lists are clamped to two lines; the full list is in the tooltip */
+.home-pub-authors {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-pub-journal {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+/* Responsive */
 @media (max-width: 980px) {
-  .about-grid {
+  .home-top {
     grid-template-columns: 1fr;
-    padding: 0 var(--space-4);
+    gap: var(--space-10);
   }
-  
-  .about-side {
-    order: 2;
-  }
-  
-  .about-main {
-    order: 1;
-  }
-  
-  .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
+
 }
 
 @media (max-width: 768px) {
   .intro-hero {
-    padding: var(--space-4);
+    padding: var(--space-4) 0;
+    margin-bottom: var(--space-6);
   }
-  
+
   .lab-title {
     font-size: clamp(1.75rem, 8vw, 2.25rem);
   }
-  
-  .lab-overview {
-    margin-top: var(--space-6);
-    padding: var(--space-4);
-  }
-  
-  .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--space-4);
-  }
-  
-  .gallery-item {
-    aspect-ratio: 5 / 4;
-  }
-}
 
-@media (max-width: 480px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+  .home-top,
+  .home-mosaic-section {
+    margin-bottom: var(--space-10);
   }
-  
-  .gallery-item {
-    aspect-ratio: 16 / 10;
+
+  /* Phones: large photo on top, four small ones in a 2x2 grid below */
+  .home-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 120px 120px;
   }
-  
-  .gallery-caption {
-    font-size: var(--text-xs);
-    padding: var(--space-4) var(--space-3) var(--space-3);
+
+  .home-mosaic:not(.is-ready) .home-mosaic-item:first-child,
+  .home-mosaic.is-ready .home-mosaic-item.is-large {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+
+  .home-pub-thumb {
+    flex-basis: 80px;
+  }
+
+  .home-pub-thumb img {
+    width: 80px;
+    height: 60px;
   }
 }
