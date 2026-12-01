@@ -288,6 +288,22 @@ Extract ID: `WQd9LeIdLSk`
 
 ---
 
+## Page headers
+
+Every page gets the same header (large title + one-line subtitle), built by `_layouts/page.html` from the page's front matter:
+
+```yaml
+---
+layout: page
+title: People                     # the big title (also the browser tab title)
+description: "Meet our research team and former members of the lab"   # the subtitle
+---
+```
+
+Optional: `description_url` turns the subtitle into a link, and `hide_header: true` removes the header from that page. Styles are in `_sass/layout/_layout.scss` (`.page-head`).
+
+---
+
 ## Home page (About)
 
 The home page (`_pages/about.md`) is built automatically from the data files; you normally don't need to edit it.

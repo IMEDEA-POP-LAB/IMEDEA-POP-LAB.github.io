@@ -794,3 +794,87 @@
     align-self: flex-start;
   }
 }
+
+/* -----------------------------------------------------------------------------
+   Section headings (Research team, Alumni) and the alumni list
+   ----------------------------------------------------------------------------- */
+.page-content h2.people-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-2xl) !important;
+  font-weight: 700 !important;
+  color: var(--color-text) !important;
+  letter-spacing: -0.01em !important;
+  text-align: left !important;
+  margin: 0 0 var(--space-6) 0 !important;
+  padding: 0 0 var(--space-2) 0 !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--color-primary) !important;
+}
+
+.people-section-count {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* the cards grid sits right under the heading */
+.people-section-title + .people.row {
+  margin-top: 0;
+}
+
+.alumni {
+  margin: var(--space-16) 0 var(--space-8) 0;
+}
+
+.alumni-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.alumni-card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.alumni-name {
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.alumni-role {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+}
+
+.alumni-years {
+  margin-left: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.alumni-now {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.alumni-contact {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}

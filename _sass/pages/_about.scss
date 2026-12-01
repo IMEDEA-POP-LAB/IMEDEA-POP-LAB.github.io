@@ -86,7 +86,7 @@
 .home-top,
 .home-mosaic-section,
 .home-pubs {
-  max-width: 1200px;
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
 }
@@ -187,7 +187,7 @@
 
 /* Photo mosaic: one large photo + four small ones */
 .home-mosaic-section {
-  max-width: 1200px;
+  max-width: none;
   margin: 0 auto var(--space-16) auto;
 }
 

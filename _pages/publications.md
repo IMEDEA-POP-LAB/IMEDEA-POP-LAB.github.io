@@ -1,6 +1,7 @@
 ---
 layout: page
 permalink: /publications/
+description: "Peer-reviewed articles by members of the lab"
 title: Publications
 nav: true
 nav_order: 1
@@ -9,14 +10,8 @@ nav_order: 1
 {% assign pubs = site.data.publications.all %}
 {% if pubs %}
 {% assign years = pubs | group_by: "year" | sort: "name" | reverse %}
-{% assign oldest = years | last %}
 
 <div class="pubs-page">
-
-  <header class="pubs-header">
-    <h1 class="pubs-heading">Publications</h1>
-    <p class="pubs-intro">{{ pubs.size }} peer-reviewed publications from the lab, {{ oldest.name }}–{{ years.first.name }}.</p>
-  </header>
 
   <div class="pubs-toolbar" role="search">
     <input type="search" id="pubs-search" class="pubs-search" placeholder="Search by title, author or journal…" aria-label="Search publications">

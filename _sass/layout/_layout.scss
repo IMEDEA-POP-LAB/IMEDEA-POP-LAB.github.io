@@ -197,3 +197,65 @@ main > header,
   border-bottom: none !important;
   padding-bottom: 0 !important;
 }
+
+/* -----------------------------------------------------------------------------
+   Shared page header (title + subtitle), rendered by _layouts/page.html
+   for every page so all pages look the same.
+   ----------------------------------------------------------------------------- */
+main.page-content {
+  padding-top: var(--space-10);
+}
+
+article.page-content {
+  padding-top: 0;
+}
+
+.page-head {
+  margin: 0 0 var(--space-10) 0;
+}
+
+.page-content h1.page-head-title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  color: var(--color-text) !important;
+  margin: 0 0 var(--space-3) 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: left !important;
+}
+
+.page-content h1.page-head-title::after,
+.page-content h1.page-head-title::before {
+  content: none !important;
+  display: none !important;
+}
+
+.page-head-subtitle {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-text-light);
+  margin: 0;
+  max-width: 760px;
+}
+
+.page-head-subtitle a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.page-head-subtitle a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  main.page-content {
+    padding-top: var(--space-6);
+  }
+
+  .page-head {
+    margin-bottom: var(--space-6);
+  }
+}

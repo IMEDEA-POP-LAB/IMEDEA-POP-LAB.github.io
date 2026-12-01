@@ -5,6 +5,14 @@ layout: default
 <div class="page">
 
   <article class="page-content">
+    {% unless page.hide_header %}
+    <header class="page-head">
+      <h1 class="page-head-title">{{ page.heading | default: page.title }}</h1>
+      {% if page.description %}
+      <p class="page-head-subtitle">{% if page.description_url %}<a href="{{ page.description_url }}" target="_blank" rel="noopener">{{ page.description }}</a>{% else %}{{ page.description }}{% endif %}</p>
+      {% endif %}
+    </header>
+    {% endunless %}
     {{ content }}
   </article>
 
