@@ -74,149 +74,296 @@
   font-weight: 600;
 }
 
-/* Two-column layout for about page: main content + right-side gallery */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: var(--space-8);
-  /* Stretch columns so the sidebar can match main column height */
-  align-items: stretch;
+
+.lab-overview p {
+  margin: 0 0 var(--space-4) 0;
+}
+
+/* -----------------------------------------------------------------------------
+   Home page sections (overview + latest news, lab life strip, publications)
+   ----------------------------------------------------------------------------- */
+
+.home-top,
+.home-gallery,
+.home-pubs {
   max-width: 1200px;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.about-main {
-  min-width: 0;
-}
-
-.about-side {
-  position: relative;
-  /* ensure the side column stretches to the grid row height */
-  align-self: stretch;
-}
-
-
-/* Photo Gallery */
-.photo-gallery {
-  margin: 0;
-}
-
-.gallery-grid {
+/* Overview text on the left, latest news on the right */
+.home-top {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--space-12);
+  align-items: start;
+  margin-bottom: var(--space-16);
 }
 
-.gallery-item {
-  position: relative;
-  border-radius: var(--radius-lg);
+.home-top .lab-overview {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+/* Section headings: title on the left, "see all" link on the right */
+.home-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.page-content h2.home-section-title {
+  font-size: var(--text-2xl) !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  letter-spacing: -0.01em !important;
+  text-align: left !important;
+}
+
+.home-more {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-more:hover {
+  text-decoration: underline;
+}
+
+/* Latest news */
+.home-news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-news-item + .home-news-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.home-news-link {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-news-thumb {
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+}
+
+.home-news-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+.home-news-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
-  background: var(--color-bg-secondary);
+}
+
+.home-news-link:hover .home-news-title {
+  color: var(--color-primary);
+}
+
+/* Lab life: horizontal, swipeable photo strip */
+.home-gallery {
+  margin-bottom: var(--space-16);
+}
+
+.home-gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.home-gallery-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: white;
+  color: var(--color-primary);
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.gallery-item::before {
-  /* remove heavy overlay — keep captions minimalist */
-  content: none;
+.home-gallery-btn:hover {
+  background: var(--gray-100);
 }
 
-.gallery-item:hover::before {
-  /* no overlay on hover */
-  opacity: 0;
+.home-gallery-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
-.gallery-item:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: var(--shadow-lg);
+.home-gallery-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--space-4)) / 4);
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--space-2);
+  scrollbar-width: thin;
 }
 
-.gallery-item img {
+.home-gallery-item {
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.home-gallery-item img {
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  border-radius: var(--radius-md);
+  background: var(--gray-100);
 }
 
-.gallery-item:hover img {
-  transform: scale(1.05);
-}
-
-.gallery-caption {
-  position: static;
-  bottom: auto;
-  left: auto;
-  right: auto;
-  background: transparent;
-  color: var(--color-text-muted);
-  padding: 0.5rem 0;
+.home-gallery-item figcaption {
+  margin-top: var(--space-2);
   font-size: var(--text-sm);
-  font-weight: 500;
-  text-shadow: none;
-  transform: none;
-  transition: none;
-  z-index: 1;
-  text-align: center;
+  line-height: 1.35;
+  color: var(--color-text-light);
 }
 
-/* Responsive Design */
+/* Recent publications: compact list */
+.home-pubs {
+  margin-bottom: var(--space-12);
+}
+
+.home-pubs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-pub {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+}
+
+.home-pub + .home-pub {
+  border-top: 1px solid var(--color-border);
+}
+
+.home-pub-thumb {
+  flex: 0 0 120px;
+}
+
+.home-pub-thumb img {
+  display: block;
+  width: 120px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--gray-100);
+}
+
+.home-pub-body {
+  min-width: 0;
+}
+
+.page-content h3.home-pub-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 var(--space-1) 0 !important;
+}
+
+.home-pub-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.home-pub-title a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Long author lists are clamped to two lines; the full list is in the tooltip */
+.home-pub-authors {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-pub-journal {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+/* Responsive */
 @media (max-width: 980px) {
-  .about-grid {
+  .home-top {
     grid-template-columns: 1fr;
-    padding: 0 var(--space-4);
+    gap: var(--space-10);
   }
-  
-  .about-side {
-    order: 2;
-  }
-  
-  .about-main {
-    order: 1;
-  }
-  
-  .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+  .home-gallery-track {
+    grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3);
   }
 }
 
 @media (max-width: 768px) {
   .intro-hero {
-    padding: var(--space-4);
+    padding: var(--space-4) 0;
+    margin-bottom: var(--space-6);
   }
-  
+
   .lab-title {
     font-size: clamp(1.75rem, 8vw, 2.25rem);
   }
-  
-  .lab-overview {
-    margin-top: var(--space-6);
-    padding: var(--space-4);
-  }
-  
-  .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--space-4);
-  }
-  
-  .gallery-item {
-    aspect-ratio: 5 / 4;
-  }
-}
 
-@media (max-width: 480px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+  .home-top,
+  .home-gallery {
+    margin-bottom: var(--space-10);
   }
-  
-  .gallery-item {
-    aspect-ratio: 16 / 10;
+
+  .home-gallery-track {
+    grid-auto-columns: 70%;
   }
-  
-  .gallery-caption {
-    font-size: var(--text-xs);
-    padding: var(--space-4) var(--space-3) var(--space-3);
+
+  .home-pub-thumb {
+    flex-basis: 80px;
+  }
+
+  .home-pub-thumb img {
+    width: 80px;
+    height: 60px;
   }
 }
