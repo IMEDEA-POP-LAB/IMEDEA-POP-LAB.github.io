@@ -259,3 +259,33 @@ article.page-content {
     margin-bottom: var(--space-6);
   }
 }
+
+/* -----------------------------------------------------------------------------
+   Heading font: Aleo for page titles and section headings across the site
+   ----------------------------------------------------------------------------- */
+.page-content h1.page-head-title,
+.page-content h2.home-section-title,
+.page-content h2.people-section-title,
+.page-content h2.pubs-year-title,
+.page-content .outreach-page-modern h2.section-title {
+  font-family: var(--font-heading) !important;
+  letter-spacing: 0 !important;
+}
+
+.page-content h1.page-head-title {
+  font-weight: 600 !important;
+}
+
+.page-content h2.home-section-title,
+.page-content h2.people-section-title,
+.page-content h2.pubs-year-title,
+.page-content .outreach-page-modern h2.section-title {
+  font-weight: 500 !important;
+}
+
+/* Quiet hairline under section headings instead of a thick blue bar */
+.home-section-head,
+.page-content h2.people-section-title,
+.page-content h2.pubs-year-title {
+  border-bottom: 1px solid var(--color-border) !important;
+}
