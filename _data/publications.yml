@@ -1,6 +1,13 @@
 all:
   # 2026 Publications
 
+  - title: "Beyond the Surface: Synergistic Assimilation of SWOT and In Situ Observations to Resolve a Small Mesoscale Intrathermocline Eddy"
+    authors: "Peng J.‐P., B. Mourre, M. Garcia‐Jove, N. Zarokanellos and A. Pascual"
+    journal: "Geophysical Research Letters"
+    year: 2026
+    doi: "https://doi.org/10.1029/2026GL124374"
+    image: "https://agupubs.onlinelibrary.wiley.com/cms/asset/9260438d-412a-404e-95e4-8ce48202c51e/grl73778-fig-0002-m.jpg"
+  
   - title: "The Mediterranean observation systems: MonGOOS analysis of present capabilities, weaknesses and perspectives"
     authors: "Vargas-Yáñez M., Pasqueron de Fommervault O., Clementi E., Ferrarin C., Liubartseva S., Álvarez-Berastegui D., Mourre B., Licer M., Alexandrakis G., Aronica S., Balbín R., Ballabrera-Poy J., Ben Ismail S., Bensoussan N., Bessa I., Blanco A., Bosse A., Bourma E., Bourrin F., Brandini C., Capodici F., Casals-Baixas C., Cermelj B., Ciraolo G., Conan P., Coppola L., Corgnati L., del Río J., Diamond Riquier E., Díaz-Barroso L., Doronzo B., Durrieu de Madron X., Fakhri M., Frangoulis C., Fratianni C., García-Ladona E., García-Lafuente J., García-Martínez M. C., Garrabou J., Gasol J., Gauci A., Gazeau F., Gregori G., Hassoun A. E. R., Isern-Fontanet J., Lefevre D., Lo Bue N., López G., Lorente P., Malengros D., Massana R., Mavruk S., Miserocchi S., Mostajir B., Mousseau L., Moya F., Novellino A., Orasi A., Organelli E., Ouisse V., Ozer T., Parasyris A., Pérez-Gómez B., Pérez-Rubio S., Perivoliotis L., Petihakis G., Petrenko A., Pinel S., Pitarch X., Pomaro A., Quirós-Collazos L., Reyes E., Sammartino S., Sánchez-Vidal A., Sanz-Pinilla L., Schroeder K., Taddei S., Tel E., Testor P., Torri M., Turk D., Ursella L., Velaoras D., Vidussi F., Vilibić I., Zambianchi E., Zarokanellos N. D., Zodiatis G., Cardin V."
     journal: "Ocean Science"
